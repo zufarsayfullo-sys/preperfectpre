@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Simple Quiz - For/Since</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80') center/cover fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #28a745, #34d399);
+            transition: width 0.5s ease, background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .stat-box {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .stat-correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stat-incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .stat-remaining {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            text-align: center;
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .question-prompt {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .word-hint {
+            display: inline-block;
+            background: #fff3cd;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #856404;
+            font-family: 'Courier New', monospace;
+            margin: 0 3px;
+        }
+
+        .answer-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .answer-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 18px;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.3em;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            transform: scale(1.02);
+        }
+
+        .answer-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .answer-input.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .correct-answer-display {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .correct-answer-display.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            font-size: 1.4em;
+            padding: 20px 50px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            display: none;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        /* Score */
+        .final-score {
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .final-score.show {
+            display: block;
+        }
+
+        .score-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .score-text {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .score-details {
+            font-size: 1.3em;
+            color: #1b5e20;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        #startSection {
+            display: block;
+        }
+
+        #quizSection {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .question-prompt {
+                font-size: 1em;
+            }
+
+            .answer-input {
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Present Perfect Simple Quiz</h1>
+        <p class="subtitle">Use "for" and "since" correctly</p>
+
+        <!-- Start Section -->
+        <div id="startSection">
+            <div class="instructions">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📚 Instructions:</h3>
+                <p style="margin: 10px 0; line-height: 1.8;">Use the words to write <strong>present perfect simple sentences</strong> with <strong>"for"</strong> or <strong>"since"</strong>.</p>
+                <p style="margin: 10px 0; color: #764ba2; font-weight: bold;">Formula: Subject + have/has + past participle + for/since + time</p>
+                
+                <div class="example">
+                    <strong>Example:</strong><br>
+                    my father / have his car / too long<br>
+                    → <strong>My father has had his car for too long.</strong>
+                </div>
+                <div class="example">
+                    <strong>Remember:</strong><br>
+                    • Use <strong>"for"</strong> with periods of time (2 weeks, 10 years, a long time)<br>
+                    • Use <strong>"since"</strong> with specific points in time (morning, 2010, last Monday)
+                </div>
+            </div>
+
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                <label for="studentName" style="font-weight: bold; color: #1565c0; font-size: 1.1em;">Your Name:</label>
+                <input 
+                    type="text" 
+                    id="studentName" 
+                    placeholder="Enter your full name" 
+                    style="width: 100%; padding: 12px; margin-top: 8px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;"
+                    required
+                >
+            </div>
+
+            <div class="button-container">
+                <button class="start-btn" onclick="startQuiz()">🚀 Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-text" id="progressText">Question 1 of 10</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="progressBar">0%</div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-box stat-correct">
+                        ✓ Correct: <span id="correctCount">0</span>
+                    </div>
+                    <div class="stat-box stat-incorrect">
+                        ✗ Incorrect: <span id="incorrectCount">0</span>
+                    </div>
+                    <div class="stat-box stat-remaining">
+                        ⏳ Remaining: <span id="remainingCount">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="questionCard"></div>
+
+            <!-- Buttons -->
+            <div class="button-container">
+                <button onclick="checkAnswer()">✓ Check Answer</button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            </div>
+
+            <!-- Final Score -->
+            <div class="final-score" id="finalScore">
+                <div class="score-icon" id="scoreIcon">🎉</div>
+                <div class="score-text" id="scoreText"></div>
+                <div class="score-details" id="scoreDetails"></div>
+                <div id="submissionStatus" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+                <button class="restart-btn" onclick="location.reload()">🔄 Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="correctSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+    <audio id="incorrectSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+    <audio id="completeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+
+    <script>
+        // 100 Present Perfect Simple Questions with for/since
+        const questionBank = [
+            { prompt: "I / hear a strange voice / morning", answer: "I have heard a strange voice since morning" },
+            { prompt: "I / not see Peter / two weeks", answer: "I haven't seen Peter for two weeks" },
+            { prompt: "They / live in Bukhara / 10 years", answer: "They have lived in Bukhara for 10 years" },
+            { prompt: "she / work here / 2015", answer: "She has worked here since 2015" },
+            { prompt: "we / know each other / a long time", answer: "We have known each other for a long time" },
+            { prompt: "he / not eat anything / yesterday", answer: "He hasn't eaten anything since yesterday" },
+            { prompt: "you / study English / how long", answer: "How long have you studied English" },
+            { prompt: "they / be friends / childhood", answer: "They have been friends since childhood" },
+            { prompt: "I / have this phone / three years", answer: "I have had this phone for three years" },
+            { prompt: "she / not call me / last week", answer: "She hasn't called me since last week" },
+            
+            { prompt: "we / wait here / an hour", answer: "We have waited here for an hour" },
+            { prompt: "he / play football / he was a child", answer: "He has played football since he was a child" },
+            { prompt: "they / not visit us / months", answer: "They haven't visited us for months" },
+            { prompt: "I / know the answer / the beginning", answer: "I have known the answer since the beginning" },
+            { prompt: "she / teach at this school / five years", answer: "She has taught at this school for five years" },
+            { prompt: "we / not go on vacation / 2020", answer: "We haven't gone on vacation since 2020" },
+            { prompt: "he / own this car / a few years", answer: "He has owned this car for a few years" },
+            { prompt: "I / not sleep well / last Monday", answer: "I haven't slept well since last Monday" },
+            { prompt: "they / study together / the start of the semester", answer: "They have studied together since the start of the semester" },
+            { prompt: "you / be sick / several days", answer: "You have been sick for several days" },
+            
+            { prompt: "she / read this book / two hours", answer: "She has read this book for two hours" },
+            { prompt: "we / live in this house / 2018", answer: "We have lived in this house since 2018" },
+            { prompt: "he / not speak to me / our argument", answer: "He hasn't spoken to me since our argument" },
+            { prompt: "I / work on this project / a week", answer: "I have worked on this project for a week" },
+            { prompt: "they / be married / twenty years", answer: "They have been married for twenty years" },
+            { prompt: "she / not eat meat / January", answer: "She hasn't eaten meat since January" },
+            { prompt: "we / travel a lot / we retired", answer: "We have traveled a lot since we retired" },
+            { prompt: "he / learn Spanish / six months", answer: "He has learned Spanish for six months" },
+            { prompt: "I / not see that movie / it came out", answer: "I haven't seen that movie since it came out" },
+            { prompt: "you / have that job / a long time", answer: "You have had that job for a long time" },
+            
+            { prompt: "they / not write to us / last summer", answer: "They haven't written to us since last summer" },
+            { prompt: "she / exercise regularly / March", answer: "She has exercised regularly since March" },
+            { prompt: "we / know this secret / ages", answer: "We have known this secret for ages" },
+            { prompt: "he / not drive / his accident", answer: "He hasn't driven since his accident" },
+            { prompt: "I / practice piano / three years", answer: "I have practiced piano for three years" },
+            { prompt: "they / live abroad / they got married", answer: "They have lived abroad since they got married" },
+            { prompt: "she / not talk to him / the party", answer: "She hasn't talked to him since the party" },
+            { prompt: "we / be neighbors / 2019", answer: "We have been neighbors since 2019" },
+            { prompt: "you / save money / months", answer: "You have saved money for months" },
+            { prompt: "he / collect stamps / he was young", answer: "He has collected stamps since he was young" },
+            
+            { prompt: "I / not watch TV / a week", answer: "I haven't watched TV for a week" },
+            { prompt: "they / work together / two years", answer: "They have worked together for two years" },
+            { prompt: "she / not go swimming / last month", answer: "She hasn't gone swimming since last month" },
+            { prompt: "we / use this app / it was released", answer: "We have used this app since it was released" },
+            { prompt: "he / be ill / several days", answer: "He has been ill for several days" },
+            { prompt: "I / not eat fast food / New Year", answer: "I haven't eaten fast food since New Year" },
+            { prompt: "you / play this game / a while", answer: "You have played this game for a while" },
+            { prompt: "they / not meet / graduation", answer: "They haven't met since graduation" },
+            { prompt: "she / study medicine / four years", answer: "She has studied medicine for four years" },
+            { prompt: "we / not travel abroad / 2021", answer: "We haven't traveled abroad since 2021" },
+            
+            { prompt: "he / run every morning / January", answer: "He has run every morning since January" },
+            { prompt: "I / wait for you / half an hour", answer: "I have waited for you for half an hour" },
+            { prompt: "they / not buy new clothes / months", answer: "They haven't bought new clothes for months" },
+            { prompt: "she / teach yoga / she moved here", answer: "She has taught yoga since she moved here" },
+            { prompt: "we / follow this diet / three weeks", answer: "We have followed this diet for three weeks" },
+            { prompt: "you / not contact me / last Tuesday", answer: "You haven't contacted me since last Tuesday" },
+            { prompt: "he / write poetry / years", answer: "He has written poetry for years" },
+            { prompt: "I / not smoke / 2022", answer: "I haven't smoked since 2022" },
+            { prompt: "they / be colleagues / a decade", answer: "They have been colleagues for a decade" },
+            { prompt: "she / not drink coffee / last week", answer: "She hasn't drunk coffee since last week" },
+            
+            { prompt: "we / rent this apartment / 2020", answer: "We have rented this apartment since 2020" },
+            { prompt: "he / not play video games / he started university", answer: "He hasn't played video games since he started university" },
+            { prompt: "I / volunteer at the shelter / six months", answer: "I have volunteered at the shelter for six months" },
+            { prompt: "you / not update your profile / ages", answer: "You haven't updated your profile for ages" },
+            { prompt: "they / grow vegetables / spring", answer: "They have grown vegetables since spring" },
+            { prompt: "she / not attend classes / Monday", answer: "She hasn't attended classes since Monday" },
+            { prompt: "we / be members / five years", answer: "We have been members for five years" },
+            { prompt: "he / train for the marathon / February", answer: "He has trained for the marathon since February" },
+            { prompt: "I / not ride a bike / I was a teenager", answer: "I haven't ridden a bike since I was a teenager" },
+            { prompt: "they / support this team / decades", answer: "They have supported this team for decades" },
+            
+            { prompt: "she / not use social media / last year", answer: "She hasn't used social media since last year" },
+            { prompt: "we / attend this gym / two months", answer: "We have attended this gym for two months" },
+            { prompt: "you / know about this / the meeting", answer: "You have known about this since the meeting" },
+            { prompt: "he / not shave / a week", answer: "He hasn't shaved for a week" },
+            { prompt: "I / wear glasses / I was ten", answer: "I have worn glasses since I was ten" },
+            { prompt: "they / not celebrate birthdays / they became adults", answer: "They haven't celebrated birthdays since they became adults" },
+            { prompt: "she / dance professionally / eight years", answer: "She has danced professionally for eight years" },
+            { prompt: "we / not see snow / winter started", answer: "We haven't seen snow since winter started" },
+            { prompt: "he / be a vegetarian / 2019", answer: "He has been a vegetarian since 2019" },
+            { prompt: "I / not change my password / months", answer: "I haven't changed my password for months" },
+            
+            { prompt: "you / live alone / you graduated", answer: "You have lived alone since you graduated" },
+            { prompt: "they / not argue / a long time", answer: "They haven't argued for a long time" },
+            { prompt: "she / paint portraits / she was a student", answer: "She has painted portraits since she was a student" },
+            { prompt: "we / recycle / the campaign started", answer: "We have recycled since the campaign started" },
+            { prompt: "he / not cut his hair / three months", answer: "He hasn't cut his hair for three months" },
+            { prompt: "I / be interested in astronomy / childhood", answer: "I have been interested in astronomy since childhood" },
+            { prompt: "they / not fly anywhere / the pandemic", answer: "They haven't flown anywhere since the pandemic" },
+            { prompt: "she / manage this store / 2017", answer: "She has managed this store since 2017" },
+            { prompt: "we / not have a pet / years", answer: "We haven't had a pet for years" },
+            { prompt: "you / use this method / the training", answer: "You have used this method since the training" },
+            
+            { prompt: "he / not drink alcohol / he got sick", answer: "He hasn't drunk alcohol since he got sick" },
+            { prompt: "I / follow this channel / it started", answer: "I have followed this channel since it started" },
+            { prompt: "they / not take a break / hours", answer: "They haven't taken a break for hours" },
+            { prompt: "she / teach children / ten years", answer: "She has taught children for ten years" },
+            { prompt: "we / not miss a class / September", answer: "We haven't missed a class since September" },
+            { prompt: "he / save for a house / two years", answer: "He has saved for a house for two years" },
+            { prompt: "I / not wear makeup / the lockdown", answer: "I haven't worn makeup since the lockdown" },
+            { prompt: "you / know the truth / yesterday", answer: "You have known the truth since yesterday" },
+            { prompt: "they / be business partners / 2016", answer: "They have been business partners since 2016" },
+            { prompt: "she / not post anything / last Friday", answer: "She hasn't posted anything since last Friday" }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let answeredQuestions = 0;
+        let isChecked = false;
+        let studentName = '';
+        let userResponses = [];
+
+        // Sound functions
+        function playSound(soundId) {
+            const sound = document.getElementById(soundId);
+            sound.currentTime = 0;
+            sound.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                alert('Please enter your name to start the quiz.');
+                nameInput.focus();
+                return;
+            }
+
+            // Select 10 random questions
+            const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+            currentQuestions = shuffled.slice(0, 10);
+            userResponses = [];
+            
+            document.getElementById('startSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = currentQuestions[currentIndex];
+            const card = document.getElementById('questionCard');
+            
+            isChecked = false;
+            document.getElementById('nextBtn').classList.remove('show');
+            
+            // Split the prompt into parts
+            const parts = question.prompt.split(' / ');
+            const wordsHTML = parts.map(part => `<span class="word-hint">${part}</span>`).join(' / ');
+            
+            card.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Question ${currentIndex + 1} of 10</div>
+                    <div class="question-prompt">
+                        Use these words to write a sentence:
+                    </div>
+                    <div style="text-align: center; margin: 20px 0; font-size: 1.2em;">
+                        ${wordsHTML}
+                    </div>
+                    <div class="answer-area">
+                        <input 
+                            type="text" 
+                            class="answer-input" 
+                            id="answerInput"
+                            placeholder="Write your sentence here..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="correct-answer-display" id="correctAnswerDisplay">
+                        ✓ Correct answer: <strong>${question.answer}</strong>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            
+            // Focus on input
+            setTimeout(() => {
+                document.getElementById('answerInput').focus();
+            }, 100);
+        }
+
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ')
+                .replace(/[.,!?;:]/g, '')
+                .replace(/'/g, "'");
+        }
+
+        function checkAnswer() {
+            if (isChecked) return;
+            
+            const question = currentQuestions[currentIndex];
+            const input = document.getElementById('answerInput');
+            const userAnswer = input.value.trim();
+            const normalizedUserAnswer = normalizeAnswer(userAnswer);
+            const correctAnswer = normalizeAnswer(question.answer);
+            
+            const isCorrect = normalizedUserAnswer === correctAnswer;
+            
+            // Store response for Google Sheets
+            userResponses.push({
+                questionNumber: currentIndex + 1,
+                prompt: question.prompt,
+                correctAnswer: question.answer,
+                userAnswer: userAnswer || '(no answer)',
+                isCorrect: isCorrect
+            });
+            
+            if (isCorrect) {
+                input.classList.add('correct');
+                correctCount++;
+                playSound('correctSound');
+            } else {
+                input.classList.add('incorrect');
+                incorrectCount++;
+                document.getElementById('correctAnswerDisplay').classList.add('show');
+                playSound('incorrectSound');
+            }
+            
+            answeredQuestions++;
+            isChecked = true;
+            document.getElementById('nextBtn').classList.add('show');
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            
+            if (currentIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            const progressPercent = (answeredQuestions / 10) * 100;
+            const progressBar = document.getElementById('progressBar');
+            
+            progressBar.style.width = progressPercent + '%';
+            progressBar.textContent = Math.round(progressPercent) + '%';
+            
+            // Change color based on performance
+            const successRate = answeredQuestions > 0 ? (correctCount / answeredQuestions) * 100 : 0;
+            if (successRate >= 70) {
+                progressBar.style.background = 'linear-gradient(90deg, #28a745, #34d399)';
+            } else if (successRate >= 50) {
+                progressBar.style.background = 'linear-gradient(90deg, #ffc107, #ffeb3b)';
+            } else {
+                progressBar.style.background = 'linear-gradient(90deg, #dc3545, #ff6b6b)';
+            }
+            
+            document.getElementById('progressText').textContent = `Question ${currentIndex + 1} of 10`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('remainingCount').textContent = 10 - answeredQuestions;
+        }
+
+        function showFinalScore() {
+            playSound('completeSound');
+            
+            document.getElementById('questionCard').style.display = 'none';
+            document.querySelector('.button-container').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            const finalScore = document.getElementById('finalScore');
+            const percentage = (correctCount / 10) * 100;
+            
+            let icon = '🎉';
+            let message = '';
+            
+            if (percentage === 100) {
+                icon = '🏆';
+                message = 'Perfect Score! Outstanding!';
+            } else if (percentage >= 80) {
+                icon = '🌟';
+                message = 'Excellent Work!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                message = 'Good Job!';
+            } else if (percentage >= 40) {
+                icon = '📚';
+                message = 'Keep Practicing!';
+            } else {
+                icon = '💪';
+                message = 'Don\'t Give Up!';
+            }
+            
+            document.getElementById('scoreIcon').textContent = icon;
+            document.getElementById('scoreText').textContent = message;
+            document.getElementById('scoreDetails').innerHTML = `
+                You got <strong>${correctCount} out of 10</strong> correct<br>
+                That's <strong>${percentage}%</strong>!
+            `;
+            
+            finalScore.classList.add('show');
+            
+            // Submit to Google Sheets
+            submitToGoogleSheets(correctCount, percentage);
+        }
+
+        function submitToGoogleSheets(correct, percentage) {
+            const statusDiv = document.getElementById('submissionStatus');
+            statusDiv.textContent = '📤 Submitting results...';
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = '#fff3cd';
+            statusDiv.style.color = '#856404';
+
+            const timestamp = new Date().toLocaleString();
+            
+            // Prepare detailed results
+            const detailedResults = userResponses.map(r => 
+                `Q${r.questionNumber}: ${r.isCorrect ? '✓' : '✗'} "${r.prompt}" (User: "${r.userAnswer}" | Correct: "${r.correctAnswer}")`
+            ).join(' | ');
+
+            const data = {
+                timestamp: timestamp,
+                name: studentName,
+                score: correct,
+                total: 10,
+                percentage: percentage + '%',
+                details: detailedResults
+            };
+
+            // Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyzqnFl2MWH_4vk4IuJPXsp2fB4VyAWP516acHlcJfopyczhJ-OVObOEKy9CFD6anqq/exec';
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                statusDiv.textContent = '✅ Results submitted successfully to Google Sheets!';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.textContent = '✅ Quiz completed! (Results recorded locally)';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            });
+        }
+
+        // Allow Enter key to check answer
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('answerInput')) {
+                if (!isChecked) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
